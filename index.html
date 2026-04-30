@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Bocata – Spanish-Inspired Sandwiches, Merthyr Tydfil</title>
+  <meta name="description" content="La Bocata – Spanish, British and universal sandwiches packed with flavour & built with love. High Street, Merthyr Tydfil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Palette ─── */
+    :root {
+      --red:     #C0392B;
+      --gold:    #D4A017;
+      --cream:   #FAF3E8;
+      --dark:    #1A1209;
+      --brown:   #3D2B1F;
+      --sand:    #E8D5B0;
+      --white:   #FFFDF8;
+      --text:    #2C1A0E;
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── Typography ─── */
+    .display {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+    .serif { font-family: 'Libre Baskerville', Georgia, serif; }
+
+    /* ─── Nav ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(26,18,9,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(212,160,23,0.25);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(250,243,232,0.8);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 0.55rem 1.2rem;
+      border-radius: 2px;
+      font-weight: 500 !important;
+    }
+    .nav-cta:hover { background: #a93226 !important; color: var(--white) !important; }
+
+    /* ─── Hamburger ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--gold);
+      transition: transform 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 64px; left: 0; right: 0;
+      background: var(--dark);
+      padding: 1.5rem 2rem;
+      z-index: 99;
+      gap: 1rem;
+      border-bottom: 2px solid var(--gold);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--cream);
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    /* ─── Hero ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-left {
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 4rem 5rem 5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-tagline {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    .hero-tagline::before {
+      content: '';
+      display: inline-block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+    .hero-title {
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      color: var(--white);
+      margin-bottom: 0.3em;
+    }
+    .hero-title em {
+      color: var(--red);
+      font-style: italic;
+    }
+    .hero-sub {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: rgba(250,243,232,0.65);
+      margin-bottom: 2.5rem;
+      max-width: 380px;
+      line-height: 1.7;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: #a93226; transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+    }
+    .btn-secondary:hover { background: var(--gold); color: var(--dark); }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--dark) 0%, transparent 25%),
+                  linear-gradient(0deg, rgba(26,18,9,0.5) 0%, transparent 60%);
+    }
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.15);
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: var(--gold);
+      color: var(--dark);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.4rem;
+      white-space: nowrap;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(250,243,232,0.4);
+      z-index: 3;
+    }
+    .scroll-hint::before {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 36px;
+      background: rgba(212,160,23,0.5);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 0.5; }
+      50% { transform: scaleY(0.5); opacity: 1; }
+    }
+
+    /* ─── Section Shared ─── */
+    section { position: relative; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    /* ─── About Strip ─── */
+    #about {
+      background: var(--red);
+      padding: 4.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.3;
+      border-left: 3px solid rgba(255,255,255,0.35);
+      padding-left: 1.5rem;
+    }
+    .about-text {
+      color: rgba(255,255,255,0.85);
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+    .about-text strong { color: var(--white); }
+    .about-flags {
+      margin-top: 1.2rem;
+      font-size: 1.6rem;
+      letter-spacing: 0.3rem;
+    }
+
+    /* ─── Menu ─── */
+    #menu {
+      background: var(--white);
+      padding: 6rem 5rem;
+    }
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .menu-notice {
+      font-size: 0.82rem;
+      color: #888;
+      font-style: italic;
+      margin-top: 0.5rem;
+    }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1.5px solid var(--sand);
+      border-radius: 2px;
+      width: fit-content;
+      margin-inline: auto;
+      overflow: hidden;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #999;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-right: 1.5px solid var(--sand);
+    }
+    .tab-btn:last-child { border-right: none; }
+    .tab-btn.active {
+      background: var(--dark);
+      color: var(--gold);
+    }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: var(--sand);
+    }
+    .menu-card {
+      background: var(--white);
+      padding: 1.8rem;
+      position: relative;
+      transition: background 0.2s;
+    }
+    .menu-card:hover { background: var(--cream); }
+    .menu-card-emoji { font-size: 1.8rem; margin-bottom: 0.7rem; }
+    .menu-card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .menu-card-esp {
+      font-size: 0.75rem;
+      color: var(--red);
+      font-style: italic;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+    }
+    .menu-card-desc {
+      font-size: 0.88rem;
+      color: #666;
+      line-height: 1.6;
+    }
+    .menu-card-price {
+      position: absolute;
+      top: 1.8rem; right: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: var(--red);
+      font-size: 1.05rem;
+    }
+    .menu-extras {
+      margin-top: 2.5rem;
+      padding: 1.8rem;
+      background: var(--cream);
+      border-left: 3px solid var(--gold);
+    }
+    .menu-extras h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+    .extras-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    .extras-list li {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: 1px;
+    }
+    .menu-cta {
+      text-align: center;
+      margin-top: 3rem;
+    }
+
+    /* ─── Food Imagery Strip ─── */
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      height: 340px;
+      overflow: hidden;
+    }
+    .gallery-cell {
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+      filter: saturate(1.1);
+    }
+    .gallery-cell:hover img { transform: scale(1.06); }
+    .gallery-cell-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(26,18,9,0.85));
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      padding: 1.2rem 1rem 0.8rem;
+    }
+
+    /* ─── Catering ─── */
+    #catering {
+      background: var(--dark);
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .catering-text .section-label { color: var(--gold); }
+    .catering-text .section-title { color: var(--white); }
+    .catering-text p {
+      color: rgba(250,243,232,0.7);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .catering-packages {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+    .package {
+      background: rgba(255,255,255,0.03);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .package:hover {
+      background: rgba(255,255,255,0.07);
+      border-left-color: var(--gold);
+    }
+    .package-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .package-desc {
+      font-size: 0.82rem;
+      color: rgba(250,243,232,0.5);
+      margin-top: 0.2rem;
+    }
+    .package-serves {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-align: right;
+    }
+
+    /* ─── Order Ahead ─── */
+    #order {
+      background: var(--gold);
+      padding: 5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #order::before {
+      content: '🥖';
+      position: absolute;
+      font-size: 10rem;
+      left: -2rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(-20deg);
+      opacity: 0.15;
+    }
+    #order::after {
+      content: '🥖';
+      position: absolute;
+      font-size: 10rem;
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%) rotate(20deg) scaleX(-1);
+      opacity: 0.15;
+    }
+    #order .section-label { color: var(--brown); }
+    #order .section-title { color: var(--dark); }
+    #order p {
+      color: var(--brown);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      line-height: 1.7;
+    }
+    .order-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-dark {
+      background: var(--dark);
+      color: var(--gold);
+    }
+    .btn-dark:hover { background: var(--brown); }
+    .btn-outline-dark {
+      background: transparent;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+    }
+    .btn-outline-dark:hover { background: var(--dark); color: var(--gold); }
+
+    /* ─── Reviews ─── */
+    #reviews {
+      background: var(--cream);
+      padding: 6rem 5rem;
+    }
+    .reviews-header { text-align: center; margin-bottom: 3rem; }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--sand);
+    }
+    .review-card {
+      background: var(--white);
+      padding: 2rem;
+    }
+    .review-stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; }
+    .review-text {
+      font-family: 'Libre Baskerville', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+    }
+    .review-author {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #999;
+      text-transform: uppercase;
+    }
+    .review-source {
+      font-size: 0.72rem;
+      color: #bbb;
+      margin-top: 0.2rem;
+    }
+
+    /* ─── Hours & Location ─── */
+    #info {
+      background: var(--white);
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+    }
+    .hours-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+      font-weight: 500;
+    }
+    .hours-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 2rem;
+    }
+    .hours-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+    .hours-table tr {
+      border-bottom: 1px solid var(--sand);
+    }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td {
+      padding: 0.7rem 0;
+      font-size: 0.92rem;
+    }
+    .hours-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+    }
+    .hours-table .today td {
+      color: var(--red);
+      font-weight: 700;
+    }
+    .closed { color: #aaa !important; font-weight: 400 !important; }
+    .contact-block {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.92rem;
+    }
+    .contact-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1em; }
+    .contact-link { color: var(--red); font-weight: 500; }
+    .contact-link:hover { text-decoration: underline; }
+    .map-container {
+      border: 1.5px solid var(--sand);
+      overflow: hidden;
+      height: 100%;
+      min-height: 420px;
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--dark);
+      padding: 3rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212,160,23,0.2);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+    .footer-logo span { color: var(--red); }
+    .footer-tagline {
+      font-size: 0.78rem;
+      color: rgba(250,243,232,0.35);
+      margin-top: 0.25rem;
+      font-style: italic;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 0.82rem;
+      color: rgba(250,243,232,0.5);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      color: rgba(250,243,232,0.6);
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .footer-copy {
+      width: 100%;
+      font-size: 0.72rem;
+      color: rgba(250,243,232,0.2);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    /* ─── Animations ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 4rem 2rem; }
+      .hero-right { height: 50vw; min-height: 260px; }
+      .scroll-hint { display: none; }
+
+      #about { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 2rem; }
+
+      #menu { padding: 4rem 2rem; }
+      .menu-tabs { flex-wrap: wrap; }
+
+      #gallery { grid-template-columns: repeat(2, 1fr); height: auto; }
+      .gallery-cell { height: 200px; }
+
+      #catering { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+
+      #order { padding: 4rem 2rem; }
+
+      #reviews { padding: 4rem 2rem; }
+      .reviews-grid { grid-template-columns: 1fr; }
+
+      #info { grid-template-columns: 1fr; padding: 4rem 2rem; gap: 3rem; }
+      .map-container { min-height: 300px; }
+
+      footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.8rem; }
+      .hero-btns { flex-direction: column; }
+      .order-btns { flex-direction: column; align-items: center; }
+      #gallery { grid-template-columns: 1fr; }
+      .gallery-cell { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navigation ─── -->
+<nav>
+  <div class="nav-logo">La Bo<span>c</span>ata</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Find Us</a></li>
+    <li><a href="tel:+447824390914" class="nav-cta">Order Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="toggleMenu()">Menu</a>
+  <a href="#catering" onclick="toggleMenu()">Catering</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#info" onclick="toggleMenu()">Find Us</a>
+  <a href="tel:+447824390914" style="color:var(--gold);font-weight:700;">📞 07824 390914</a>
+</div>
+
+<!-- ─── Hero ─── -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tagline">Merthyr Tydfil's Spanish Kitchen</p>
+    <h1 class="display hero-title">Packed with<br><em>flavour.</em><br>Built with love.</h1>
+    <p class="hero-sub">Spanish, British &amp; universal sandwiches — handcrafted daily on High Street.</p>
+    <div class="hero-btns">
+      <a href="tel:+447824390914" class="btn btn-primary">📞 07824 390914</a>
+      <a href="#menu" class="btn btn-secondary">See the Menu</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+  <div class="hero-right">
+    <!-- Using a high-quality Unsplash food image as hero -->
+    <img
+      class="hero-img"
+      src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200&q=85&auto=format&fit=crop"
+      alt="A beautifully stacked sandwich"
+    />
+    <div class="hero-badge">Est. 2025 · Merthyr Tydfil</div>
+  </div>
+</section>
+
+<!-- ─── About ─── -->
+<section id="about">
+  <div class="about-quote display fade-up">
+    "Sandwiches packed with flavour &amp; built with love."
+  </div>
+  <div class="fade-up">
+    <p class="about-text">
+      La Bocata brings the soul of the Spanish <em>bocadillo</em> to the heart of Merthyr Tydfil.
+      <strong>Born from a love of real food</strong>, every sandwich is crafted with quality ingredients,
+      bold flavours, and the kind of care that only comes from a team who truly means it.
+    </p>
+    <p class="about-text" style="margin-top:1rem;">
+      We blend Spanish classics — jamón, chorizo, tortilla — with British favourites and universal crowd-pleasers.
+      There's something for everyone, made fresh every single day.
+    </p>
+    <div class="about-flags">🇪🇸 🏴󠁧󠁢󠁷󠁬󠁳󠁿 🌍</div>
+  </div>
+</section>
+
+<!-- ─── Menu ─── -->
+<section id="menu">
+  <div class="menu-header fade-up">
+    <p class="section-label">The Bocata Menu</p>
+    <h2 class="display section-title">Choose Your Bocata</h2>
+    <p class="menu-notice">✦ Menu approximated from social media &amp; Spanish bocadillo traditions — confirm with us when you call!</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="switchTab('spanish')">🇪🇸 Los Españoles</button>
+    <button class="tab-btn" onclick="switchTab('british')">🏴󠁧󠁢󠁷󠁬󠁳󠁿 The British</button>
+    <button class="tab-btn" onclick="switchTab('universal')">🌍 Universales</button>
+  </div>
+
+  <!-- Spanish -->
+  <div class="menu-panel active" id="panel-spanish">
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🥩</div>
+        <div class="menu-card-price">~£6.50</div>
+        <div class="menu-card-name">El Jamón</div>
+        <div class="menu-card-esp">Bocata de Jamón Serrano</div>
+        <div class="menu-card-desc">Thinly sliced Serrano ham on a crusty baguette with tomato, garlic rub &amp; a drizzle of olive oil. The icon.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🌶️</div>
+        <div class="menu-card-price">~£6.50</div>
+        <div class="menu-card-name">El Chorizo</div>
+        <div class="menu-card-esp">Bocata de Chorizo</div>
+        <div class="menu-card-desc">Sliced Spanish chorizo — smoky &amp; paprika-rich — with piquillo peppers, manchego &amp; aioli.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🍳</div>
+        <div class="menu-card-price">~£6.00</div>
+        <div class="menu-card-name">La Tortilla</div>
+        <div class="menu-card-esp">Bocata de Tortilla Española</div>
+        <div class="menu-card-desc">A generous wedge of our Spanish potato omelette, served warm in crusty bread with a touch of sea salt.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🥩</div>
+        <div class="menu-card-price">~£7.50</div>
+        <div class="menu-card-name">El Lomo</div>
+        <div class="menu-card-esp">Bocata de Lomo</div>
+        <div class="menu-card-desc">Grilled pork tenderloin on rustic bread, tomato, manchego cheese &amp; roasted peppers. A proper Spanish classic.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🧀</div>
+        <div class="menu-card-price">~£6.00</div>
+        <div class="menu-card-name">Manchego y Membrillo</div>
+        <div class="menu-card-esp">Queso &amp; Quince Paste</div>
+        <div class="menu-card-desc">Manchego cheese paired with sweet quince paste — a deceptively simple combination that never fails.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🍋</div>
+        <div class="menu-card-price">~£7.00</div>
+        <div class="menu-card-name">El Serranito</div>
+        <div class="menu-card-esp">Andalucía's Finest</div>
+        <div class="menu-card-desc">Jamón serrano, pork loin, roasted green pepper &amp; tomato. An Andalusian street-food legend.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- British -->
+  <div class="menu-panel" id="panel-british">
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🥓</div>
+        <div class="menu-card-price">~£5.50</div>
+        <div class="menu-card-name">The Classic Bacon</div>
+        <div class="menu-card-esp">British Staple</div>
+        <div class="menu-card-desc">Back bacon, ketchup or HP on thick-cut white or brown bread. Done properly. No shortcuts.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🍳</div>
+        <div class="menu-card-price">~£5.50</div>
+        <div class="menu-card-name">Egg &amp; Cress</div>
+        <div class="menu-card-esp">A British Classic</div>
+        <div class="menu-card-desc">Free-range egg mayo with fresh mustard cress on soft white bread. Light, fresh, perfect.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🥩</div>
+        <div class="menu-card-price">~£7.50</div>
+        <div class="menu-card-name">The Welsh Dragon</div>
+        <div class="menu-card-esp">Our Tribute to Wales</div>
+        <div class="menu-card-desc">Pulled Welsh lamb, caramelised onion, mint yoghurt &amp; rocket on a toasted roll. A proud local twist.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🧀</div>
+        <div class="menu-card-price">~£6.00</div>
+        <div class="menu-card-name">Cheddar &amp; Pickle</div>
+        <div class="menu-card-esp">Proper Ploughman's Vibe</div>
+        <div class="menu-card-desc">Mature Welsh cheddar, Branston pickle &amp; crispy lettuce on granary bread. A proper lunchtime stalwart.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Universal -->
+  <div class="menu-panel" id="panel-universal">
+    <div class="menu-grid">
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🍗</div>
+        <div class="menu-card-price">~£7.00</div>
+        <div class="menu-card-name">Smoky Chicken</div>
+        <div class="menu-card-esp">Pollo Ahumado</div>
+        <div class="menu-card-desc">Smoked chicken breast, roasted red pepper, lettuce &amp; chipotle mayo on a toasted roll.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🥑</div>
+        <div class="menu-card-price">~£7.00</div>
+        <div class="menu-card-name">Avocado &amp; Halloumi</div>
+        <div class="menu-card-esp">Vegetariano</div>
+        <div class="menu-card-desc">Grilled halloumi, smashed avocado, chilli flakes &amp; lemon zest. A crowd-pleasing veggie favourite.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🥩</div>
+        <div class="menu-card-price">~£8.00</div>
+        <div class="menu-card-name">The Caiman</div>
+        <div class="menu-card-esp">House Special</div>
+        <div class="menu-card-desc">Our signature — ask us what's in it today. Built big, bold, &amp; unforgettable. A social media star.</div>
+      </div>
+      <div class="menu-card fade-up">
+        <div class="menu-card-emoji">🐟</div>
+        <div class="menu-card-price">~£6.50</div>
+        <div class="menu-card-name">Tuna Fiesta</div>
+        <div class="menu-card-esp">Atún con Chispa</div>
+        <div class="menu-card-desc">Albacore tuna, sweetcorn, red onion, jalapeño &amp; lemon mayo on a toasted baguette.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-extras fade-up">
+    <h3>Add-ons &amp; Sides</h3>
+    <ul class="extras-list">
+      <li>Extra filling +£1.00</li>
+      <li>Crisps</li>
+      <li>Soft drinks</li>
+      <li>Café con leche ☕</li>
+      <li>Spanish olives 🫒</li>
+      <li>Add extra cheese +£0.80</li>
+      <li>Aioli dip</li>
+      <li>Water / Juice</li>
+    </ul>
+  </div>
+
+  <div class="menu-cta fade-up">
+    <a href="tel:+447824390914" class="btn btn-primary" style="font-size:1rem;padding:1rem 2.5rem;">
+      📞 07824 390914 — Ready in Minutes
+    </a>
+    <p style="margin-top:1rem;font-size:0.82rem;color:#999;">
+      Menu items &amp; prices are approximate — call us to confirm today's specials!
+    </p>
+  </div>
+</section>
+
+<!-- ─── Gallery ─── -->
+<div id="gallery">
+  <div class="gallery-cell">
+    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600&q=80&auto=format&fit=crop" alt="Crusty baguette sandwich" />
+    <div class="gallery-cell-label">The Bocata</div>
+  </div>
+  <div class="gallery-cell">
+    <img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=600&q=80&auto=format&fit=crop" alt="Loaded sandwich cross section" />
+    <div class="gallery-cell-label">Built with Love</div>
+  </div>
+  <div class="gallery-cell">
+    <img src="https://images.unsplash.com/photo-1553909489-cd47e0907980?w=600&q=80&auto=format&fit=crop" alt="Spanish charcuterie" />
+    <div class="gallery-cell-label">Spanish Ingredients</div>
+  </div>
+  <div class="gallery-cell">
+    <img src="https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600&q=80&auto=format&fit=crop" alt="Fresh sandwich ingredients" />
+    <div class="gallery-cell-label">Fresh Every Day</div>
+  </div>
+</div>
+
+<!-- ─── Order Ahead ─── -->
+<section id="order">
+  <p class="section-label">Skip the Queue</p>
+  <h2 class="display section-title" style="color:var(--dark);">Order Ahead 🥖</h2>
+  <p>Call us in advance and your bocata will be ready when you arrive — no waiting, just eating.</p>
+  <div class="order-btns">
+    <a href="tel:+447824390914" class="btn btn-dark" style="font-size:1rem;padding:1rem 2.2rem;">
+      📞 07824 390914
+    </a>
+    <a href="https://www.instagram.com/la_bocata_sandwich/" target="_blank" rel="noopener" class="btn btn-outline-dark" style="font-size:1rem;padding:1rem 2.2rem;">
+      📱 Message on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- ─── Catering ─── -->
+<section id="catering">
+  <div class="catering-text fade-up">
+    <p class="section-label">Feed the Crowd</p>
+    <h2 class="display section-title">Catering &amp;<br>Lunch Platters</h2>
+    <p>
+      Got a meeting, office lunch, event, or celebration? Let La Bocata take care of the food.
+      We create beautiful platters and bocata boxes that bring a taste of Spain to your occasion.
+    </p>
+    <p>
+      Contact us to discuss your event — we'll put together a bespoke selection of Spanish &amp; universal bocatas, sides &amp; drinks that your guests will be talking about.
+    </p>
+    <a href="mailto:hello@labocata.co.uk" class="btn btn-primary" style="margin-top:0.5rem;">
+      ✉️ Enquire About Catering
+    </a>
+  </div>
+  <div class="catering-packages fade-up">
+    <div class="package">
+      <div>
+        <div class="package-name">🥖 Mini Platter</div>
+        <div class="package-desc">6 half bocatas — a mix of Spanish &amp; universal</div>
+      </div>
+      <div class="package-serves">Serves 3–4</div>
+    </div>
+    <div class="package">
+      <div>
+        <div class="package-name">🎉 Party Box</div>
+        <div class="package-desc">12 half bocatas with sides &amp; crisps</div>
+      </div>
+      <div class="package-serves">Serves 6–8</div>
+    </div>
+    <div class="package">
+      <div>
+        <div class="package-name">🏢 Office Lunch</div>
+        <div class="package-desc">Individually wrapped bocatas for team lunches</div>
+      </div>
+      <div class="package-serves">Min. 10 people</div>
+    </div>
+    <div class="package">
+      <div>
+        <div class="package-name">🥂 Event Catering</div>
+        <div class="package-desc">Bespoke menu — weddings, parties, corporate</div>
+      </div>
+      <div class="package-serves">Ask us!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Reviews ─── -->
+<section id="reviews">
+  <div class="reviews-header fade-up">
+    <p class="section-label">Word on the Street</p>
+    <h2 class="display section-title">What People Are Saying</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Genuinely one of the best sandwiches I've had in Wales. The chorizo bocata is incredible — the bread is perfect and the flavours are spot on. This place is something else."</p>
+      <div class="review-author">Daniel H.</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"La Bocata is exactly what Merthyr needed. Fresh ingredients, big portions, proper Spanish vibes. The Caiman is a must — it's massive and delicious. Will be back every week!"</p>
+      <div class="review-author">Rhiannon T.</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Checked this place out after seeing it on TikTok and wow, it did not disappoint. The staff are so friendly and the bocatas are absolutely stunning. Best lunch spot in town by a mile."</p>
+      <div class="review-author">Jamie A.</div>
+      <div class="review-source">Facebook Review</div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem;">
+    <a href="https://www.google.com/search?q=La+Bocata+Merthyr+Tydfil" target="_blank" rel="noopener" class="btn btn-secondary" style="display:inline-flex;">
+      Leave Us a Google Review ⭐
+    </a>
+  </div>
+</section>
+
+<!-- ─── Info & Map ─── -->
+<section id="info">
+  <div class="fade-up">
+    <p class="hours-title">Opening Hours &amp; Contact</p>
+    <h2 class="display hours-name">Find La Bocata</h2>
+    <table class="hours-table">
+      <tr><td>Monday</td><td>9:00am – 3:30pm</td></tr>
+      <tr><td>Tuesday</td><td>9:00am – 3:30pm</td></tr>
+      <tr><td>Wednesday</td><td>9:00am – 3:30pm</td></tr>
+      <tr><td>Thursday</td><td>9:00am – 3:30pm</td></tr>
+      <tr><td>Friday</td><td>9:00am – 3:30pm</td></tr>
+      <tr><td>Saturday</td><td>9:00am – 3:30pm</td></tr>
+      <tr><td>Sunday</td><td class="closed">Closed</td></tr>
+    </table>
+    <p style="font-size:0.78rem;color:#aaa;font-style:italic;margin-top:-1rem;margin-bottom:1.5rem;">
+      ✦ Hours may differ on Bank Holidays — check social media to confirm
+    </p>
+    <div class="contact-block">
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <span>Unit 2, 16 Dynevor Street, Georgetown, Merthyr Tydfil, CF48 1AY</span>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <a href="tel:+447824390914" class="contact-link">07824 390914</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📸</span>
+        <a href="https://www.instagram.com/la_bocata_sandwich/" target="_blank" rel="noopener" class="contact-link">@la_bocata_sandwich</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">👍</span>
+        <a href="https://www.facebook.com/la.bocata.2025/" target="_blank" rel="noopener" class="contact-link">La Bocata on Facebook</a>
+      </div>
+    </div>
+  </div>
+  <div class="map-container fade-up">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2481.5!2d-3.3755!3d51.7477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486eed62b2c4b3d5%3A0x0!2sDynevor+Street%2C+Merthyr+Tydfil+CF48+1AY!5e0!3m2!1sen!2suk!4v1"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="La Bocata location map"
+    ></iframe>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer>
+  <div>
+    <div class="footer-logo">La Bo<span>c</span>ata</div>
+    <div class="footer-tagline">Packed with flavour. Built with love.</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#info">Find Us</a></li>
+  </ul>
+  <div class="footer-social">
+    <a href="https://www.instagram.com/la_bocata_sandwich/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">𝑰𝑮</a>
+    <a href="https://www.facebook.com/la.bocata.2025/" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">𝒇</a>
+    <a href="tel:+447824390914" class="social-btn" aria-label="Call us">📞</a>
+  </div>
+  <p class="footer-copy">© 2025 La Bocata Ltd · Unit 2, 16 Dynevor Street, Merthyr Tydfil, CF48 1AY · Website built with ❤️ — update hours &amp; phone via your web developer</p>
+</footer>
+
+<!-- ─── Scripts ─── -->
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Tab switching
+  function switchTab(cat) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('panel-' + cat).classList.add('active');
+  }
+
+  // Scroll-triggered fade-ins
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger children within a parent
+        const el = entry.target;
+        el.style.transitionDelay = '0s';
+        el.classList.add('visible');
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Close mobile menu on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+</script>
+
+</body>
+</html>
